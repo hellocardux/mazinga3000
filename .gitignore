@@ -1,0 +1,14 @@
+__pycache__/
+*.py[cod]
+build/
+dist/
+*.spec.bak
+
+# Dati locali: report mensili, mapping e config con percorsi della macchina
+*.xlsx
+*.xls
+mazinga_config.json
+
+.venv/
+venv/
+.env
