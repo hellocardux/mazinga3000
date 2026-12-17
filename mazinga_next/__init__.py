@@ -1,0 +1,1 @@
+"""Mazinga Next technical spike."""
