@@ -3,6 +3,7 @@ from pathlib import Path
 from PySide6.QtCore import QUrl
 from PySide6.QtGui import QGuiApplication, QIcon
 from PySide6.QtQml import QQmlApplicationEngine
+from PySide6.QtQuickControls2 import QQuickStyle
 from mazinga_next.dataset import DatasetController
 from mazinga_next.planning import PlanningController
 from mazinga_next.network import NetworkController
@@ -26,6 +27,7 @@ def main():
         planning.shutdown()
         dataset.shutdown()
     app.aboutToQuit.connect(shutdown)
+    QQuickStyle.setStyle("Basic")
     qml = QQmlApplicationEngine()
     qml.rootContext().setContextProperty("system", system)
     qml.rootContext().setContextProperty("dataset", dataset)
