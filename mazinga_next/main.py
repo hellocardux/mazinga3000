@@ -13,7 +13,7 @@ from mazinga_next.system import SystemController
 def main():
     app = QGuiApplication(sys.argv)
     app.setApplicationName('Mazinga 3000 Next')
-    app.setApplicationVersion('3.0.0-beta.1')
+    app.setApplicationVersion('3.0.0')
     package_dir = Path(__file__).resolve().parent
     if getattr(sys, 'frozen', False):
         package_dir = Path(sys._MEIPASS) / 'mazinga_next'
