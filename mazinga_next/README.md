@@ -36,3 +36,6 @@ Uses original calculate_role_distribution with row-level role filtering, OR geog
 
 ## Alpha.6 — Report Center & System
 Local QSettings history records successful exports from both controllers, including path, type and timestamp. Search by name/path/date, filter by type, refresh missing-file status, open file/folder and remove metadata only. Existing pre-alpha.6 exports are not automatically indexed. Preferences persist export folder, capacities and import defaults; restart to reliably apply defaults to edited controls. Help includes workflow, credits and release history. No new dependencies. Figma Starter limit prevented fresh visual comparison. UI-001 remains open. Run python -m unittest mazinga_next.test_system mazinga_next.test_network mazinga_next.test_planning and python -m mazinga_next.main --smoke. Runtime tests pending Windows. History is local metadata, not encrypted; do not put sensitive data in filenames.
+
+## Beta.1 Windows distribution
+See [RELEASE_BETA.md](RELEASE_BETA.md). Run `mazinga_next\\build_windows.bat` from a Windows checkout. Build outputs `dist-next` and `build-next` must not be committed. No company workbooks or settings are bundled. UI-001 accepted by user. Packaged build not yet executed.
