@@ -13,6 +13,8 @@ def load_dataset(report, mapping, sheet, header, first, last):
     if header < 1 or not re.fullmatch(r"[A-Z]{1,3}", first) or not re.fullmatch(r"AUTO|[A-Z]{1,3}", last):
         raise ValueError("Invalid header or course columns.")
     from openpyxl.utils.cell import column_index_from_string
+    if column_index_from_string(first) > 16384 or (last != "AUTO" and column_index_from_string(last) > 16384):
+        raise ValueError("Excel columns must not exceed XFD.")
     if last != "AUTO" and column_index_from_string(last) < column_index_from_string(first):
         raise ValueError("Last course column precedes first.")
     candidate = MazingaEngine()
@@ -90,7 +92,11 @@ class DatasetController(QObject):
     def set_report(self, url):
         if self._busy: return
         self._report = url.toLocalFile()
-        self._sheets = MazingaEngine().get_excel_sheets(self._report)
+        try:
+            with pd.ExcelFile(self._report) as workbook:
+                self._sheets = list(workbook.sheet_names)
+        except Exception:
+            self._sheets = []
         self._error = "" if self._sheets else "Could not read workbook sheets."
         self.changed.emit()
     @Slot(QUrl)
