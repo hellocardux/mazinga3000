@@ -4,10 +4,15 @@ Button {
     id: control
     property bool secondary: false
     implicitHeight: 44
-    implicitWidth: 200
+    implicitWidth: Math.max(112, contentItem.implicitWidth + 32)
+    hoverEnabled: true
     contentItem: Text {
         text: control.text
         color: control.secondary ? Theme.ink : "white"
+        opacity: control.enabled ? 1 : 0.5
+        scale: control.down ? 0.97 : 1
+        Behavior on scale { NumberAnimation { duration: 100 } }5
+        elide: Text.ElideRight
         font.family: Theme.family
         font.weight: Font.DemiBold
         font.pixelSize: 14
