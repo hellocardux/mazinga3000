@@ -43,6 +43,7 @@ def export_network(path, tables):
     return str(path)
 
 class NetworkController(QObject):
+    exported = Signal(str)
     changed=Signal()
     sourceChanged=Signal()
     def __init__(self,dataset):
@@ -118,6 +119,7 @@ class NetworkController(QObject):
         self.start(lambda: export_network(path,tables),"export")
     @Slot(object)
     def complete(self,result):
+        if self._kind == 'export': self.exported.emit(result)
         if self._generation!=self._job_generation: return
         if self._kind=="calculate": self._tables,self._summary=result
         else: self._path=result
