@@ -1,2 +1,4 @@
 build_assets/
 __pycache__/
+dist-next/
+build-next/
