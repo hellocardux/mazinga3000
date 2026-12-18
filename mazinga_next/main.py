@@ -6,6 +6,7 @@ from PySide6.QtCore import QObject, Property, Signal, Slot, QUrl
 from PySide6.QtGui import QGuiApplication
 from PySide6.QtQml import QQmlApplicationEngine
 from engine import MazingaEngine
+from mazinga_next.dataset import DatasetController
 
 class DemoController(QObject):
     changed = Signal()
@@ -33,7 +34,10 @@ class DemoController(QObject):
 def main():
     app = QGuiApplication(sys.argv)
     controller = DemoController()
+    dataset = DatasetController()
+    app.aboutToQuit.connect(dataset.shutdown)
     qml = QQmlApplicationEngine()
+    qml.rootContext().setContextProperty("dataset", dataset)
     qml.rootContext().setContextProperty("backend", controller)
     qml.load(QUrl.fromLocalFile(str(Path(__file__).parent / "qml" / "Main.qml")))
     if not qml.rootObjects():
