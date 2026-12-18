@@ -46,7 +46,18 @@ FloatingCard {
             Layout.fillWidth: true
             Text { text: "Target sheet"; color: Theme.ink }
             Text { text: "Header row"; color: Theme.ink }
-            ComboBox { id: sheet; model: dataset.sheets; Layout.fillWidth: true }
+            ComboBox {
+                id: sheet
+                model: dataset.sheets
+                Layout.fillWidth: true
+                function selectPreferred() {
+                    const names = dataset.sheets
+                    const preferred = names.findIndex(name => name.trim().toLowerCase() === "progress by member")
+                    currentIndex = preferred >= 0 ? preferred : (names.length ? 0 : -1)
+                }
+                onModelChanged: selectPreferred()
+                Component.onCompleted: selectPreferred()
+            }
             SpinBox { id: header; from: 1; to: 1000; value: system.preferences.header; editable: true; Layout.fillWidth: true }
             Text { text: "First course column"; color: Theme.ink }
             Text { text: "Last course column"; color: Theme.ink }
