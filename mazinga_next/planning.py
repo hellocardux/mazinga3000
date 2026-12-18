@@ -22,6 +22,7 @@ def calculate_plan(engine, courses, geographies, languages, capacity):
                        sessions=sum(p["num_classes"] for p in plans))
 
 def export_plan(path, plans):
+    if not path: raise ValueError("Choose a local destination.")
     path = Path(path)
     if path.suffix.lower() != ".xlsx":
         raise ValueError("Choose an .xlsx file.")
@@ -141,9 +142,12 @@ class PlanningController(QObject):
         self.changed.emit()
     @Slot()
     def open_report(self):
-        if self._path and not QDesktopServices.openUrl(QUrl.fromLocalFile(self._path)):
+        if self._path and (not Path(self._path).is_file() or not QDesktopServices.openUrl(QUrl.fromLocalFile(self._path))):
             self._error = "Could not open report."
             self.changed.emit()
     @Slot()
     def shutdown(self):
-        if self._thread: self._thread.wait()
+        if self._thread:
+            self._thread.wait()
+            from PySide6.QtCore import QCoreApplication
+            QCoreApplication.sendPostedEvents(self, 0)
