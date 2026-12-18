@@ -10,8 +10,8 @@ if not exist "%PY%" (
 "%PY%" -m unittest discover -s mazinga_next -p "test_*.py" || exit /b 1
 "%PY%" -m mazinga_next.main --smoke || exit /b 1
 "%PY%" mazinga_next\build_icon.py || exit /b 1
-"%PY%" -m PyInstaller --noconfirm --clean --distpath dist-next --workpath build-next mazinga_next\Mazinga3000Next.spec || exit /b 1
-start "" /wait "%CD%\dist-next\Mazinga3000Next\Mazinga3000Next.exe" --smoke
+"%PY%" -m PyInstaller --noconfirm --clean --distpath mazinga_next\dist-next --workpath mazinga_next\build-next mazinga_next\Mazinga3000Next.spec || exit /b 1
+start "" /wait "%CD%\mazinga_next\dist-next\Mazinga3000Next\Mazinga3000Next.exe" --smoke
 if errorlevel 1 exit /b 1
-echo Build and smoke test complete: dist-next\Mazinga3000Next
+echo Build and smoke test complete: mazinga_next\dist-next\Mazinga3000Next
 exit /b 0
