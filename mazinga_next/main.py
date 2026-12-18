@@ -14,7 +14,10 @@ def main():
     app = QGuiApplication(sys.argv)
     app.setApplicationName('Mazinga 3000 Next')
     app.setApplicationVersion('3.0.0-beta.1')
-    icon = Path(__file__).parent / 'build_assets' / 'mazinga_next.ico'
+    package_dir = Path(__file__).resolve().parent
+    if getattr(sys, 'frozen', False):
+        package_dir = Path(sys._MEIPASS) / 'mazinga_next'
+    icon = package_dir / 'build_assets' / 'mazinga_next.ico'
     if icon.is_file(): app.setWindowIcon(QIcon(str(icon)))
     system = SystemController()
     dataset = DatasetController()
@@ -33,7 +36,7 @@ def main():
     qml.rootContext().setContextProperty("dataset", dataset)
     qml.rootContext().setContextProperty("planning", planning)
     qml.rootContext().setContextProperty("network", network)
-    qml.load(QUrl.fromLocalFile(str(Path(__file__).parent / "qml" / "Main.qml")))
+    qml.load(QUrl.fromLocalFile(str(package_dir / "qml" / "Main.qml")))
     if not qml.rootObjects(): return 1
     if "--smoke" in sys.argv: return 0
     return app.exec()
