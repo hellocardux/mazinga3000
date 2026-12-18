@@ -26,9 +26,9 @@ FloatingCard {
             Text { text: "Header row" }
             SpinBox { id: header; from: 1; to: 1000; value: system.preferences.header; editable: true }
             Text { text: "First column" }
-            TextField { id: first; text: system.preferences.first; Layout.preferredWidth: 80 }
+            TextField { id: first; text: system.preferences.first; Layout.preferredWidth: 65 }
             Text { text: "Last column" }
-            TextField { id: last; text: system.preferences.last; Layout.preferredWidth: 100 }
+            TextField { id: last; text: system.preferences.last; Layout.preferredWidth: 80 }
         }
         FloatingButton { text: "Save preferences"; onClicked: { system.save(folder.text,classes.value,networkCapacity.value,header.value,first.text,last.text); feedback.text=system.error || "Preferences saved. Defaults apply on next launch." } }
         Text { id: feedback; color: system.error?Theme.danger:Theme.success; Layout.fillWidth: true; wrapMode: Text.WordWrap }
