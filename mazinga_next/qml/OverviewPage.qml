@@ -38,7 +38,7 @@ ColumnLayout {
             }
         }
         FloatingCard {
-            Layout.preferredWidth: 300
+            Layout.preferredWidth: 260
             Layout.preferredHeight: 300
             ColumnLayout {
                 anchors.fill: parent
@@ -60,7 +60,7 @@ ColumnLayout {
             anchors.margins: 24
             spacing: 16
             Text { text: "Current dataset"; color: Theme.ink; font.pixelSize: 18; font.weight: Font.DemiBold }
-            Text { text: dataset.ready ? dataset.summary.report + " · " + dataset.summary.mapping : "No dataset loaded"; color: Theme.ink; font.pixelSize: 16 }
+            Text { width: parent.width; wrapMode: Text.WrapAnywhere; text: dataset.ready ? dataset.summary.report + " · " + dataset.summary.mapping : "No dataset loaded"; color: Theme.ink; font.pixelSize: 16 }
             Text { text: dataset.ready ? "Loaded: " + dataset.summary.loaded : "Open Data Hub to get started"; color: Theme.muted }
         }
     }
