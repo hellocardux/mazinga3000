@@ -9,6 +9,8 @@ from PySide6.QtGui import QDesktopServices
 from excel_exporter import build_role_export_filename
 from mazinga_next.planning import Worker
 
+from mazinga_next.export_info import snapshot, selection, append_info
+
 def analyze(engine, roles, areas, regions, capacity):
     if not roles or capacity < 1:
         raise ValueError("Select at least one role and a positive capacity.")
@@ -24,7 +26,7 @@ def analyze(engine, roles, areas, regions, capacity):
         languages=distribution(languages,"Language"), areas=distribution(areas_table,"Area"),
         language_sessions=int(languages["Sessions"].sum()), area_sessions=int(areas_table["Sessions"].sum()))
 
-def export_network(path, tables):
+def export_network(path, tables, metadata=None, results=None, course=""):
     if not path: raise ValueError("Choose a local destination.")
     path = Path(path)
     if path.suffix.lower() != ".xlsx": raise ValueError("Choose an .xlsx file.")
@@ -38,6 +40,8 @@ def export_network(path, tables):
                 for i,col in enumerate(ws.columns,1):
                     ws.column_dimensions[get_column_letter(i)].width=max((len(str(c.value)) for c in col if c.value),default=0)+3
                 ws.auto_filter.ref=f"A1:{get_column_letter(ws.max_column)}{ws.max_row}"
+        if metadata is not None:
+            append_info(temp, "Network Analysis", metadata, results, "Course name (filename only)", course)
         os.replace(temp,path)
     finally:
         if os.path.exists(temp): os.unlink(temp)
@@ -83,6 +87,7 @@ class NetworkController(QObject):
     def path(self): return self._path
     @Slot()
     def invalidate(self):
+        self._metadata=None
         self._generation+=1
         self._tables,self._summary,self._error,self._path=None,{},"",""
         self.changed.emit()
@@ -108,16 +113,19 @@ class NetworkController(QObject):
         r=resolve(roles,engine.roles_list)
         a=resolve(areas,engine.areas_list)
         g=resolve(regions,engine.regions_list)
+        self._metadata=snapshot(self.dataset.summary, {"Selected roles": selection(r), "Areas": selection(a), "Regions": selection(g), "Geography rule": "Area OR region; both empty means all", "Max users per session": capacity})
         self.start(lambda: analyze(engine,r,a,g,capacity),"calculate")
     @Slot(str,result=str)
     def filename(self,course):
         return build_role_export_filename(course,datetime.now().strftime("%Y%m%d_%H%M%S"))
-    @Slot(QUrl)
-    def export(self,url):
+    @Slot(QUrl,str)
+    def export(self,url,course):
         if self._busy or self.dataset.busy or not self.valid: return
         tables=self._tables
         path=url.toLocalFile()
-        self.start(lambda: export_network(path,tables),"export")
+        metadata=self._metadata
+        results={"Population analyzed":self._summary["population"],"Sessions by language":self._summary["language_sessions"],"Sessions by area":self._summary["area_sessions"]}
+        self.start(lambda: export_network(path,tables,metadata,results,course),"export")
     @Slot(object)
     def complete(self,result):
         if self._kind == 'export': self.exported.emit(result)
