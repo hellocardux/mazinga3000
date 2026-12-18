@@ -25,7 +25,7 @@ ColumnLayout {
                 RowLayout {
                     FloatingButton { text: "View report"; enabled: modelData.exists; onClicked: system.open(modelData.path,false) }
                     FloatingButton { text: "Open folder"; secondary: true; onClicked: system.open(modelData.path,true) }
-                    FloatingButton { text: "Remove from history"; secondary: true; onClicked: system.remove(modelData.path) }
+                    FloatingButton { text: "Remove entry"; secondary: true; onClicked: system.remove(modelData.path) }
                 }
             }
         }
