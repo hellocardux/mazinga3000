@@ -34,6 +34,7 @@ ApplicationWindow {
         }
         MultiEffect {
             id: blurredWallpaper
+            visible: false
             anchors.fill: parent
             source: wallpaper
             blurEnabled: true
