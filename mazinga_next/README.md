@@ -21,3 +21,9 @@ Seven navigation destinations, grouped sidebar, floating command bar and footer,
 - Confirm legacy app and engine remain unchanged.
 
 Alpha.1 was successfully tested by the user. Alpha.2 has not been executed or visually compared at runtime in this development environment. Windows packaging and real-data regression remain pending.
+
+## Alpha.3 — Data Hub & Overview
+Real Excel import via unchanged MazingaEngine, QThread worker, atomic dataset replacement, local QSettings mapping path, sheet selection and dynamic unique-user KPIs. Region counts are unique within each region and may overlap across regions. Class Planning remains a separate synthetic demo pending 4.2. Workbook sheet discovery is synchronous. Run pip install -r mazinga_next/requirements.txt before starting. Test valid import, invalid header, invalid mapping, reload and zero-gap workbook; compare with legacy. Runtime not yet verified.
+
+## Backlog
+UI-001: backdrop blur fidelity — translucent overlay rather than actual background blur. User reported in alpha.2 Windows test. Target: visual refinement before beta.
