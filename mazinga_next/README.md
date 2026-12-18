@@ -1,15 +1,23 @@
-# Mazinga Next technical spike — 3.0.0-alpha.1 (prototype)
+# Mazinga Next 3.0.0-alpha.2 — Application shell
 
-From repository root on Windows:
-
+Run from repository root with the existing alpha.1 environment:
 ```bat
-py -m venv .venv-next
-.venv-next\\Scripts\\python -m pip install -r mazinga_next/requirements.txt
-.venv-next\\Scripts\\python -m mazinga_next.main
-.venv-next\\Scripts\\python -m mazinga_next.main --smoke
+git pull --ff-only origin feature/mazinga-next
+.venv-next\Scripts\python -m mazinga_next.main
+.venv-next\Scripts\python -m mazinga_next.main --smoke
 ```
 
-Seven navigation destinations; Overview and Class Planning use synthetic data. The real legacy engine calculates 25 assignments / 3 estimated classes at capacity 12. No actual workbook is loaded or exported. Other pages are placeholders. The floating style uses translucent rounded surfaces and a gradient; true backdrop blur, responsive layouts, worker threads and Windows packaging are deferred. Legacy files are untouched. No real employee data is included.
+Figma reference: https://www.figma.com/design/PlPISEcga7CWI59x9u0TEp?node-id=9-200
 
-## Verification
-The smoke command loads QML and checks the Python engine result. It is supplied for local execution; runtime, rendering and packaging have not been verified in this connector-only implementation. Test capacity 1, 12 and 25 manually, navigate all seven destinations, resize the window, and verify legacy app separately. No production release.
+Seven navigation destinations, grouped sidebar, floating command bar and footer, reusable theme, cards, buttons, KPI tiles, state panels, animated navigation. Overview is illustrative (2480/846/38); Class Planning uses a separate synthetic 25-assignment fixture and the unchanged legacy engine. The three wizard steps are a shell; no export is performed. Preferences exposes simulated loading/error/success/empty states. Other sections are placeholders pending phase 4. No real data is loaded. Inter is used if installed, otherwise Segoe UI. Shadows use QtQuick.Effects; translucent surfaces approximate the design without true backdrop blur.
+
+## Validation checklist
+- Run smoke test (expected exit code 0; 25 assignments / 3 estimated classes at capacity 12).
+- Navigate all seven sections and both Overview shortcuts.
+- Check Class Planning capacities 1, 8, 12, 25 and back/forward.
+- Preview all four application states from Preferences; dismiss each.
+- Resize between 1100x700 and 1440x900, check scrolling, keyboard focus, shadows and text.
+- Compare Overview against Figma reference.
+- Confirm legacy app and engine remain unchanged.
+
+Alpha.1 was successfully tested by the user. Alpha.2 has not been executed or visually compared at runtime in this development environment. Windows packaging and real-data regression remain pending.
