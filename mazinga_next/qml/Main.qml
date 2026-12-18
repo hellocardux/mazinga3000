@@ -9,7 +9,7 @@ ApplicationWindow {
     height: 900
     minimumWidth: 1100
     minimumHeight: 700
-    title: "Mazinga 3000 Next | 3.0.0-beta.1"
+    title: "Mazinga 3000 Next | 3.0.0"
     property Item glassWallpaper: blurredWallpaper
     property bool compact: width < 1280
     font.family: Theme.family
@@ -109,7 +109,7 @@ ApplicationWindow {
                     Column {
                         anchors.fill: parent; anchors.margins: 16; spacing: 4
                         Text { text: "ACADEMY / NEXT"; color: Theme.ink; font.pixelSize: 11; font.bold: true }
-                        Text { text: "3.0.0-beta.1"; color: Theme.muted; font.pixelSize: 12 }
+                        Text { text: "3.0.0"; color: Theme.muted; font.pixelSize: 12 }
                     }
                 }
             }
