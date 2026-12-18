@@ -47,11 +47,11 @@ FloatingCard {
             Text { text: "Target sheet"; color: Theme.ink }
             Text { text: "Header row"; color: Theme.ink }
             ComboBox { id: sheet; model: dataset.sheets; Layout.fillWidth: true }
-            SpinBox { id: header; from: 1; to: 1000; value: 4; editable: true; Layout.fillWidth: true }
+            SpinBox { id: header; from: 1; to: 1000; value: system.preferences.header; editable: true; Layout.fillWidth: true }
             Text { text: "First course column"; color: Theme.ink }
             Text { text: "Last course column"; color: Theme.ink }
-            TextField { id: first; text: "K"; Layout.fillWidth: true }
-            TextField { id: last; text: "AUTO"; Layout.fillWidth: true }
+            TextField { id: first; text: system.preferences.first; Layout.fillWidth: true }
+            TextField { id: last; text: system.preferences.last; Layout.fillWidth: true }
             FloatingButton { text: "Apply import settings"; onClicked: root.advanced = false }
         }
         Text { visible: !root.advanced; text: "Dataset validation"; color: Theme.ink; font.pixelSize: 20; font.bold: true }
