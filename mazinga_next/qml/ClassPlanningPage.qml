@@ -58,7 +58,7 @@ ColumnLayout {
             Text { text: "Empty geography or language selection means all."; color: Theme.muted }
             RowLayout {
                 Text { text: "Maximum participants per class"; color: Theme.ink }
-                SpinBox { id: capacity; from: 1; to: 100000; value: 12; editable: true; onValueModified: planning.invalidate() }
+                SpinBox { id: capacity; from: 1; to: 100000; value: system.preferences.classCapacity; editable: true; onValueModified: planning.invalidate() }
             }
             FloatingButton { text: "Generate class plan"; enabled: courses.selected.length > 0; onClicked: planning.calculate(courses.selected,geo.selected,lang.selected,capacity.value) }
         }
@@ -115,7 +115,7 @@ ColumnLayout {
             Text { text: "Export options"; color: Theme.ink; font.pixelSize: 22; font.bold: true }
             Text { text: "One workbook with Summary and participant details for each course."; color: Theme.muted; wrapMode: Text.WordWrap; Layout.fillWidth: true }
             TextField { id: author; placeholderText: "Report author (optional)"; Layout.fillWidth: true }
-            FloatingButton { text: "Export class plan"; enabled: !planning.busy && !dataset.busy; onClicked: { saveDialog.currentFile = Qt.resolvedUrl("file:///" + planning.named_file(author.text)); saveDialog.open() } }
+            FloatingButton { text: "Export class plan"; enabled: !planning.busy && !dataset.busy; onClicked: { saveDialog.currentFile = system.destination(planning.named_file(author.text)); saveDialog.open() } }
             Text { visible: !!planning.path; text: "Report generated successfully: "+planning.path; color: Theme.success; wrapMode: Text.WordWrap; Layout.fillWidth: true }
             RowLayout {
                 FloatingButton { secondary: true; text: "Back"; enabled: !planning.busy; onClicked: root.step=1 }
