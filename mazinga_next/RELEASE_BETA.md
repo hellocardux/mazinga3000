@@ -1,0 +1,14 @@
+# Mazinga 3000 Next 3.0.0-beta.1
+## Release notes
+First Windows one-folder portable beta. Seven functional sections, legacy calculation engine, persistent report history and preferences, GPU wallpaper glass. Alpha 8 user accepted all 15 checks including UI-001 and 17 regression tests. No business logic changes.
+## Build
+On Windows from repository root, activate or create .venv-next (64-bit Python 3.11 or 3.12 recommended). Run mazinga_next\build_windows.bat. It installs build dependencies, runs all 17 tests, source smoke, generates a six-resolution ICO, runs PyInstaller and executes packaged smoke. Output: mazinga_next\dist-next\Mazinga3000Next. Keep the entire folder including _internal. Zip only that folder after inspecting it; never include source workbooks, settings, exports or the virtual environment. No binary has been built in the assistant environment.
+## Deployment
+Extract to a writable local folder, run Mazinga3000Next.exe. No Python required on target. Select mapping and report externally in Data Hub, or place them beside the executable for legacy auto-discovery. QSettings remain per Windows user (not portable across PCs); the legacy mapping config may be read beside executable if supplied, but is not bundled. Reports remain external. No installer or administrator privileges intended.
+## Acceptance
+Verify build and packaged smoke, clean Windows PC without Python, all seven sections, real external import, both Excel exports, history and preferences after restart, GPU and software rendering, scaling, file properties and icon, no business data in package, no regression. Compare outputs with legacy. Test on corporate endpoint security before distribution.
+## Risks
+Unsigned executable may trigger SmartScreen or endpoint controls; do not bypass corporate policy. Qt plugin collection and native runtime dependencies require actual Windows build verification. No fresh Figma comparison due to Starter limit. Performance benchmark remains pending. Build dependencies use ranges, not a fully locked environment; record pip freeze for reproducibility. UI-001 closed on user acceptance, not independent screenshot comparison. Beta source only; no release artifact or tag published yet. Do not merge main until beta acceptance.
+
+### Export provenance (Beta 1)
+Both UI exports append Export_Info as the last worksheet, with source basenames, loaded import settings, calculation snapshot, optional author/course label, local export timestamp with UTC offset, and result totals. No full source paths. Existing sheets preserved except a conflicting course tab is renamed and its Summary link updated. Metadata is written before atomic replacement; failure leaves the existing destination intact. Two additional tests bring the suite to 19. Run unittest discovery before building. Tests not executed in assistant environment.
