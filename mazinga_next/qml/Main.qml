@@ -8,7 +8,7 @@ ApplicationWindow {
     height: 900
     minimumWidth: 1100
     minimumHeight: 700
-    title: "Mazinga 3000 Next | 3.0.0-alpha.2"
+    title: "Mazinga 3000 Next | 3.0.0-alpha.3"
     property int page: 0
     property int step: 0
     property string previewState: ""
@@ -39,7 +39,7 @@ ApplicationWindow {
                 Text { text: "WORKSPACE"; color: Theme.muted; font.pixelSize: 11 }
                 Rectangle {
                     radius: 22; color: "#DDF7EA"; implicitWidth: 160; implicitHeight: 44
-                    Text { anchors.centerIn: parent; text: "Demo mode"; color: Theme.success; font.weight: Font.DemiBold }
+                    Text { anchors.centerIn: parent; text: dataset.busy ? "Loading…" : dataset.ready ? "Dataset ready" : "No dataset"; color: Theme.success; font.weight: Font.DemiBold }
                 }
             }
         }
@@ -86,8 +86,8 @@ ApplicationWindow {
                     Layout.preferredHeight: 64
                     Column {
                         anchors.fill: parent; anchors.margins: 16; spacing: 4
-                        Text { text: "ACADEMY / DEMO"; color: Theme.ink; font.pixelSize: 11; font.bold: true }
-                        Text { text: "3.0.0-alpha.2"; color: Theme.muted; font.pixelSize: 12 }
+                        Text { text: "ACADEMY / NEXT"; color: Theme.ink; font.pixelSize: 11; font.bold: true }
+                        Text { text: "3.0.0-alpha.3"; color: Theme.muted; font.pixelSize: 12 }
                     }
                 }
             }
@@ -142,8 +142,9 @@ ApplicationWindow {
                             Item { Layout.fillHeight: true }
                         }
                     }
+                    DataHubPage { visible: window.page === 3 && !window.previewState; Layout.fillWidth: true }
                     StatePanel {
-                        visible: window.page > 1 && !window.previewState
+                        visible: window.page > 1 && window.page !== 3 && !window.previewState
                         Layout.fillWidth: true
                         stateName: "empty"
                         heading: window.page === 3 ? "Load a dataset to get started." : window.page === 4 ? "No generated reports yet." : "Section ready for implementation"
