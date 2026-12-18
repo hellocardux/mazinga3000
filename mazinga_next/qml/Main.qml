@@ -8,7 +8,7 @@ ApplicationWindow {
     height: 900
     minimumWidth: 1100
     minimumHeight: 700
-    title: "Mazinga 3000 Next | 3.0.0-alpha.4"
+    title: "Mazinga 3000 Next | 3.0.0-alpha.5"
     property int page: 0
     property int step: 0
     property string previewState: ""
@@ -87,7 +87,7 @@ ApplicationWindow {
                     Column {
                         anchors.fill: parent; anchors.margins: 16; spacing: 4
                         Text { text: "ACADEMY / NEXT"; color: Theme.ink; font.pixelSize: 11; font.bold: true }
-                        Text { text: "3.0.0-alpha.4"; color: Theme.muted; font.pixelSize: 12 }
+                        Text { text: "3.0.0-alpha.5"; color: Theme.muted; font.pixelSize: 12 }
                     }
                 }
             }
@@ -106,9 +106,10 @@ ApplicationWindow {
                     Text { text: window.subtitles[window.page]; color: Theme.muted; font.family: Theme.family; font.pixelSize: 15; wrapMode: Text.WordWrap; Layout.fillWidth: true }
                     OverviewPage { visible: window.page === 0 && !window.previewState; Layout.fillWidth: true; onNavigate: index => window.navigate(index) }
                     ClassPlanningPage { visible: window.page === 1 && !window.previewState; Layout.fillWidth: true; onNavigate: index => window.navigate(index) }
+                    NetworkPage { visible: window.page === 2 && !window.previewState; Layout.fillWidth: true; onNavigate: index => window.navigate(index) }
                     DataHubPage { visible: window.page === 3 && !window.previewState; Layout.fillWidth: true }
                     StatePanel {
-                        visible: window.page > 1 && window.page !== 3 && !window.previewState
+                        visible: window.page > 3 && !window.previewState
                         Layout.fillWidth: true
                         stateName: "empty"
                         heading: window.page === 3 ? "Load a dataset to get started." : window.page === 4 ? "No generated reports yet." : "Section ready for implementation"
