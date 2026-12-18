@@ -1,7 +1,5 @@
 # -*- mode: python ; coding: utf-8 -*-
 from pathlib import Path
-from PyInstaller.utils.hooks import collect_data_files
-from PyInstaller.utils.hooks.qt import pyside6_library_info
 
 package = Path(SPECPATH).resolve()
 root = package.parent
