@@ -34,7 +34,8 @@ def load_dataset(report, mapping, sheet, header, first, last):
                    regions=[dict(name=str(k) or "Unspecified", count=int(v)) for k,v in regions.items()],
                    maximum=max(1, int(regions.max())) if len(regions) else 1,
                    report=Path(report).name, mapping=Path(mapping).name,
-                   loaded=datetime.now().strftime("%Y-%m-%d %H:%M"),
+                   sheet=str(sheet or 0), header=header, first=first, last=last,
+                   loaded=datetime.now().astimezone().isoformat(timespec="seconds"),
                    warning="" if candidate.dict_emails else "Email mapping missing or empty; check reference workbook.")
     return candidate, summary
 
