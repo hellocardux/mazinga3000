@@ -15,7 +15,7 @@ ColumnLayout {
         fileMode: FileDialog.SaveFile
         nameFilters: ["Excel workbook (*.xlsx)"]
         defaultSuffix: "xlsx"
-        onAccepted: network.export(selectedFile)
+        onAccepted: network.export(selectedFile, course.text)
     }
     StatePanel {
         visible: !dataset.ready
