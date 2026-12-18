@@ -3,14 +3,16 @@ import QtQuick.Controls
 Button {
     id: control
     property bool selected: false
-    implicitHeight: 44
+    implicitHeight: 40
+    hoverEnabled: true
     contentItem: Text {
         text: control.text
         font.family: Theme.family
         font.pixelSize: 14
         font.weight: Font.DemiBold
         color: Theme.ink
-        leftPadding: 16
+        leftPadding: 12
+        elide: Text.ElideRight
         verticalAlignment: Text.AlignVCenter
     }
     background: Rectangle {
