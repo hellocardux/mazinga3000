@@ -8,7 +8,7 @@ ApplicationWindow {
     height: 900
     minimumWidth: 1100
     minimumHeight: 700
-    title: "Mazinga 3000 Next | 3.0.0-alpha.3"
+    title: "Mazinga 3000 Next | 3.0.0-alpha.4"
     property int page: 0
     property int step: 0
     property string previewState: ""
@@ -87,7 +87,7 @@ ApplicationWindow {
                     Column {
                         anchors.fill: parent; anchors.margins: 16; spacing: 4
                         Text { text: "ACADEMY / NEXT"; color: Theme.ink; font.pixelSize: 11; font.bold: true }
-                        Text { text: "3.0.0-alpha.3"; color: Theme.muted; font.pixelSize: 12 }
+                        Text { text: "3.0.0-alpha.4"; color: Theme.muted; font.pixelSize: 12 }
                     }
                 }
             }
@@ -105,43 +105,7 @@ ApplicationWindow {
                     Text { text: window.titles[window.page]; color: Theme.ink; font.family: Theme.family; font.pixelSize: 34; font.bold: true }
                     Text { text: window.subtitles[window.page]; color: Theme.muted; font.family: Theme.family; font.pixelSize: 15; wrapMode: Text.WordWrap; Layout.fillWidth: true }
                     OverviewPage { visible: window.page === 0 && !window.previewState; Layout.fillWidth: true; onNavigate: index => window.navigate(index) }
-                    RowLayout {
-                        visible: window.page === 1 && !window.previewState
-                        Layout.fillWidth: true
-                        Repeater {
-                            model: ["Define scope","Review demand","Export plan"]
-                            Rectangle {
-                                required property int index
-                                required property string modelData
-                                Layout.fillWidth: true; implicitHeight: 44; radius: 16
-                                color: window.step === index ? Theme.active : "#F1F4F8"
-                                Text { anchors.centerIn: parent; text: (index+1) + "  " + modelData; color: Theme.ink; font.weight: Font.DemiBold }
-                            }
-                        }
-                    }
-                    FloatingCard {
-                        visible: window.page === 1 && !window.previewState
-                        Layout.fillWidth: true; Layout.preferredHeight: 340
-                        ColumnLayout {
-                            anchors.fill: parent; anchors.margins: 24; spacing: 18
-                            Text { text: ["Training scope","Demand summary","Export options"][window.step]; color: Theme.ink; font.pixelSize: 22; font.bold: true }
-                            Text { text: window.step === 0 ? "Product Essentials · 25 synthetic assignments" : window.step === 1 ? backend.result : "Workbook export will be implemented in step 4.2."; color: Theme.ink; wrapMode: Text.WordWrap; Layout.fillWidth: true }
-                            RowLayout {
-                                visible: window.step === 0
-                                Text { text: "Maximum participants per class"; color: Theme.ink }
-                                SpinBox { id: capacity; from: 1; to: 100; value: 12 }
-                            }
-                            RowLayout {
-                                FloatingButton { visible: window.step > 0; secondary: true; text: "Back"; onClicked: window.step-- }
-                                FloatingButton {
-                                    visible: window.step < 2
-                                    text: window.step === 0 ? "Generate class plan" : "Continue to export"
-                                    onClicked: { if (window.step === 0) backend.calculate(capacity.value); window.step++; fade.restart() }
-                                }
-                            }
-                            Item { Layout.fillHeight: true }
-                        }
-                    }
+                    ClassPlanningPage { visible: window.page === 1 && !window.previewState; Layout.fillWidth: true; onNavigate: index => window.navigate(index) }
                     DataHubPage { visible: window.page === 3 && !window.previewState; Layout.fillWidth: true }
                     StatePanel {
                         visible: window.page > 1 && window.page !== 3 && !window.previewState
