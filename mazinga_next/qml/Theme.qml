@@ -8,7 +8,7 @@ QtObject {
     readonly property color active: "#DCE7FA"
     readonly property color success: "#21966D"
     readonly property color danger: "#C74646"
-    readonly property color surface: "#F0FFFFFF"
+    readonly property color surface: "#BFFFFFFF"
     readonly property string family: Qt.fontFamilies().indexOf("Inter") >= 0 ? "Inter" : "Segoe UI"
     readonly property int motion: 180
 }
