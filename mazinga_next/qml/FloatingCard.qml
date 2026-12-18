@@ -1,6 +1,7 @@
 import QtQuick
 import QtQuick.Effects
 import QtQuick.Controls
+import QtQuick.Window
 Rectangle {
     id: card
     radius: 26
@@ -12,7 +13,7 @@ Rectangle {
         z: 0
         cornerRadius: card.radius
         tint: card.color
-        wallpaper: card.Window.window && card.Window.window.glassWallpaper ? card.Window.window.glassWallpaper : null
+        wallpaper: GraphicsInfo.api !== GraphicsInfo.Software && card.Window.window && card.Window.window.glassWallpaper ? card.Window.window.glassWallpaper : null
     }
     layer.enabled: true
     layer.effect: MultiEffect {
