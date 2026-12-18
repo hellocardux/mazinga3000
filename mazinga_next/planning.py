@@ -6,6 +6,8 @@ from PySide6.QtCore import QObject, Signal, Slot, Property, QThread, QUrl
 from PySide6.QtGui import QDesktopServices
 from excel_exporter import build_class_export_filename, write_class_planner_workbook
 
+from mazinga_next.export_info import snapshot, selection, append_info
+
 def calculate_plan(engine, courses, geographies, languages, capacity):
     if not courses or capacity < 1:
         raise ValueError("Select courses and a positive capacity.")
@@ -21,7 +23,7 @@ def calculate_plan(engine, courses, geographies, languages, capacity):
     return plans, dict(rows=rows, unique=len(users), assignments=sum(p["total_users"] for p in plans),
                        sessions=sum(p["num_classes"] for p in plans))
 
-def export_plan(path, plans):
+def export_plan(path, plans, metadata=None, results=None, author=""):
     if not path: raise ValueError("Choose a local destination.")
     path = Path(path)
     if path.suffix.lower() != ".xlsx":
@@ -30,6 +32,8 @@ def export_plan(path, plans):
     os.close(fd)
     try:
         write_class_planner_workbook(temp, plans)
+        if metadata is not None:
+            append_info(temp, "Class Planning", metadata, results, "Author", author)
         os.replace(temp, path)
     finally:
         if os.path.exists(temp): os.unlink(temp)
@@ -86,6 +90,7 @@ class PlanningController(QObject):
     def path(self): return self._path
     @Slot()
     def invalidate(self):
+        self._metadata = None
         self._generation += 1
         self._plans, self._summary, self._path, self._error = [], {}, "", ""
         self.changed.emit()
@@ -107,6 +112,7 @@ class PlanningController(QObject):
         engine = self._source
         lookup = {str(c):c for c in engine.courses_list}
         selected = [lookup[c] for c in courses if c in lookup]
+        self._metadata = snapshot(self.dataset.summary, {"Selected courses": selection(selected), "Geography": selection(geographies), "Languages": selection(languages), "Max users per class": capacity})
         self.start(lambda: calculate_plan(engine, selected, list(geographies), list(languages), capacity), "calculate")
     @Slot(result=str)
     def filename(self):
@@ -114,12 +120,14 @@ class PlanningController(QObject):
     @Slot(str,result=str)
     def named_file(self, author):
         return build_class_export_filename([str(p["course"]) for p in self._plans], author, datetime.now().strftime("%Y%m%d_%H%M%S"))
-    @Slot(QUrl)
-    def export(self, url):
+    @Slot(QUrl, str)
+    def export(self, url, author):
         if self._busy or self.dataset.busy or not self.valid: return
         plans = self._plans
         path = url.toLocalFile()
-        self.start(lambda: export_plan(path, plans), "export")
+        metadata = self._metadata
+        results = {"Unique participants": self._summary["unique"], "Training assignments": self._summary["assignments"], "Estimated classes": self._summary["sessions"]}
+        self.start(lambda: export_plan(path, plans, metadata, results, author), "export")
     @Slot(object)
     def complete(self, result):
         if self._kind == 'export': self.exported.emit(result)
