@@ -10,15 +10,18 @@ Item {
         if (!wallpaper || !visible || width<=0 || height<=0) return
         const p=mapToItem(wallpaper,0,0)
         const r=Qt.rect(p.x,p.y,width,height)
-        if (sampleRect!==r) sampleRect=r
+        if (sampleRect.x!==r.x || sampleRect.y!==r.y || sampleRect.width!==r.width || sampleRect.height!==r.height) sampleRect=r
     }
     FrameAnimation { running: root.visible && !!root.wallpaper; onTriggered: root.updateSample() }
+    Connections { target: root.wallpaper; function onWidthChanged() { sample.scheduleUpdate() } function onHeightChanged() { sample.scheduleUpdate() } }
     ShaderEffectSource {
         id: sample
         anchors.fill: parent
         sourceItem: root.wallpaper
         sourceRect: root.sampleRect
-        live: true
+        live: false
+        onSourceRectChanged: scheduleUpdate()
+        onSourceItemChanged: scheduleUpdate()
         visible: false
     }
     Rectangle {
