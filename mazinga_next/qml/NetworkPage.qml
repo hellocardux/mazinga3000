@@ -43,7 +43,7 @@ ColumnLayout {
             Text { text: "Area and region selections are combined with OR. Empty geography means all."; color: Theme.muted; Layout.fillWidth: true; wrapMode: Text.WordWrap }
             RowLayout {
                 Text { text: "Maximum participants per session"; color: Theme.ink }
-                SpinBox { id: capacity; from: 1; to: 100000; value: 80; editable: true; onValueModified: network.invalidate() }
+                SpinBox { id: capacity; from: 1; to: 100000; value: system.preferences.networkCapacity; editable: true; onValueModified: network.invalidate() }
             }
             FloatingButton { text: "Analyze network"; enabled: roles.selected.length>0; onClicked: network.calculate(roles.selected,areas.selected,regions.selected,capacity.value) }
         }
@@ -79,7 +79,7 @@ ColumnLayout {
                 Text { text: "Report generation"; color: Theme.ink; font.pixelSize: 22; font.bold: true }
                 TextField { id: course; Layout.fillWidth: true; placeholderText: "Course name (optional, filename only)" }
                 RowLayout {
-                    FloatingButton { text: "Generate network report"; enabled: !network.busy && !dataset.busy; onClicked: { saveDialog.currentFile=Qt.resolvedUrl("file:///"+network.filename(course.text)); saveDialog.open() } }
+                    FloatingButton { text: "Generate network report"; enabled: !network.busy && !dataset.busy; onClicked: { saveDialog.currentFile=system.destination(network.filename(course.text)); saveDialog.open() } }
                     FloatingButton { secondary: true; text: "View report"; enabled: !!network.path && !network.busy; onClicked: network.open_report() }
                 }
                 Text { visible: !!network.path; text: "Report generated successfully: "+network.path; color: Theme.success; wrapMode: Text.WordWrap; Layout.fillWidth: true }
