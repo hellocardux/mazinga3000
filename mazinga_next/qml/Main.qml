@@ -1,6 +1,7 @@
 import QtQuick
 import QtQuick.Controls
 import QtQuick.Layouts
+import QtQuick.Effects
 ApplicationWindow {
     id: window
     visible: true
@@ -8,7 +9,10 @@ ApplicationWindow {
     height: 900
     minimumWidth: 1100
     minimumHeight: 700
-    title: "Mazinga 3000 Next | 3.0.0-alpha.7"
+    title: "Mazinga 3000 Next | 3.0.0-alpha.8"
+    property Item glassWallpaper: blurredWallpaper
+    property bool compact: width < 1280
+    font.family: Theme.family
     property int page: 0
     property int step: 0
     property string previewState: ""
@@ -16,16 +20,33 @@ ApplicationWindow {
     property var titles: ["Training Overview","Class Planning","Network Analysis","Data Hub","Report Center","Preferences","Help & About"]
     property var subtitles: ["Understand your network. Plan your next move.","Turn training demand into actionable class plans.","Understand your network and its training population.","Manage your data sources and dataset integrity.","Access and manage your generated reports.","Manage application preferences.","Guides, release history and application information."]
     function navigate(index) { if (index === 4) system.refresh(); previewState = ""; page = index; step = 0; fade.restart() }
-    background: Rectangle {
-        gradient: Gradient {
-            GradientStop { position: 0; color: "#F1F4F8" }
-            GradientStop { position: 1; color: "#D7E4F2" }
+    background: Item {
+        Rectangle {
+            id: wallpaper
+            anchors.fill: parent
+            gradient: Gradient {
+                GradientStop { position: 0; color: "#F1F4F8" }
+                GradientStop { position: 1; color: "#D7E4F2" }
+            }
+            Rectangle { width: parent.width*0.55; height: width; radius: width/2; x: -width*0.22; y: -height*0.32; color: "#D5E4F6" }
+            Rectangle { width: parent.width*0.46; height: width; radius: width/2; x: parent.width-width*0.65; y: parent.height-height*0.8; color: "#BFD4EB" }
+            layer.enabled: true
+        }
+        MultiEffect {
+            id: blurredWallpaper
+            anchors.fill: parent
+            source: wallpaper
+            blurEnabled: true
+            blur: 1.0
+            blurMax: 64
+            autoPaddingEnabled: false
+            layer.enabled: true
         }
     }
     ColumnLayout {
         anchors.fill: parent
-        anchors.margins: 24
-        spacing: 24
+        anchors.margins: window.compact ? 16 : 24
+        spacing: window.compact ? 16 : 24
         FloatingCard {
             Layout.fillWidth: true
             Layout.preferredHeight: 60
@@ -34,7 +55,7 @@ ApplicationWindow {
                 anchors.fill: parent
                 anchors.margins: 16
                 spacing: 20
-                Text { text: "MAZINGA³"; color: Theme.ink; font.family: Theme.family; font.pixelSize: 20; font.bold: true; Layout.preferredWidth: 230 }
+                Text { text: "MAZINGA³"; color: Theme.ink; font.family: Theme.family; font.pixelSize: 20; font.bold: true; Layout.preferredWidth: window.compact ? 180 : 230 }
                 Text { text: "Academy  /  " + window.sections[window.page]; color: Theme.muted; Layout.fillWidth: true }
                 Text { text: "WORKSPACE"; color: Theme.muted; font.pixelSize: 11 }
                 Rectangle {
@@ -46,9 +67,9 @@ ApplicationWindow {
         RowLayout {
             Layout.fillWidth: true
             Layout.fillHeight: true
-            spacing: 32
+            spacing: window.compact ? 16 : 32
             ColumnLayout {
-                Layout.preferredWidth: 224
+                Layout.preferredWidth: window.compact ? 188 : 224
                 Layout.fillHeight: true
                 spacing: 20
                 FloatingCard {
@@ -59,13 +80,13 @@ ApplicationWindow {
                     ColumnLayout {
                         anchors.fill: parent
                         anchors.margins: 10
-                        spacing: 6
+                        spacing: window.height < 800 ? 2 : 6
                         Repeater {
                             model: ["WORKSPACE","Overview","Class Planning","Network Analysis","MANAGEMENT","Data Hub","Report Center","SYSTEM","Preferences","Help & About"]
                             delegate: Loader {
                                 required property string modelData
                                 Layout.fillWidth: true
-                                Layout.topMargin: modelData === "MANAGEMENT" || modelData === "SYSTEM" ? 22 : 0
+                                Layout.topMargin: modelData === "MANAGEMENT" || modelData === "SYSTEM" ? (window.height < 800 ? 8 : 22) : 0
                                 sourceComponent: window.sections.indexOf(modelData) < 0 ? groupLabel : navItem
                                 Component {
                                     id: groupLabel
@@ -87,7 +108,7 @@ ApplicationWindow {
                     Column {
                         anchors.fill: parent; anchors.margins: 16; spacing: 4
                         Text { text: "ACADEMY / NEXT"; color: Theme.ink; font.pixelSize: 11; font.bold: true }
-                        Text { text: "3.0.0-alpha.7"; color: Theme.muted; font.pixelSize: 12 }
+                        Text { text: "3.0.0-alpha.8"; color: Theme.muted; font.pixelSize: 12 }
                     }
                 }
             }
@@ -102,7 +123,7 @@ ApplicationWindow {
                     width: scroll.availableWidth
                     spacing: 20
                     NumberAnimation { id: fade; target: body; property: "opacity"; from: 0.45; to: 1; duration: Theme.motion }
-                    Text { text: window.titles[window.page]; color: Theme.ink; font.family: Theme.family; font.pixelSize: 34; font.bold: true }
+                    Text { text: window.titles[window.page]; color: Theme.ink; font.family: Theme.family; font.pixelSize: window.compact ? 28 : 34; font.bold: true }
                     Text { text: window.subtitles[window.page]; color: Theme.muted; font.family: Theme.family; font.pixelSize: 15; wrapMode: Text.WordWrap; Layout.fillWidth: true }
                     OverviewPage { visible: window.page === 0 && !window.previewState; Layout.fillWidth: true; onNavigate: index => window.navigate(index) }
                     ClassPlanningPage { visible: window.page === 1 && !window.previewState; Layout.fillWidth: true; onNavigate: index => window.navigate(index) }
