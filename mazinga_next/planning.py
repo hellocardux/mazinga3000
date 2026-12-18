@@ -45,6 +45,7 @@ class Worker(QThread):
         except Exception as exc: self.failure.emit(str(exc))
 
 class PlanningController(QObject):
+    exported = Signal(str)
     changed = Signal()
     sourceChanged = Signal()
     calculated = Signal()
@@ -120,6 +121,7 @@ class PlanningController(QObject):
         self.start(lambda: export_plan(path, plans), "export")
     @Slot(object)
     def complete(self, result):
+        if self._kind == 'export': self.exported.emit(result)
         if self._job_generation != self._generation: return
         if self._kind == "calculate":
             self._plans, self._summary = result
