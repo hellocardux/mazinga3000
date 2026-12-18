@@ -39,3 +39,6 @@ Local QSettings history records successful exports from both controllers, includ
 
 ## Beta.1 Windows distribution
 See [RELEASE_BETA.md](RELEASE_BETA.md). Run `mazinga_next\\build_windows.bat` from a Windows checkout. Build outputs `dist-next` and `build-next` must not be committed. No company workbooks or settings are bundled. UI-001 accepted by user. Packaged build not yet executed.
+
+### Export provenance (Beta 1)
+Both UI exports append Export_Info as the last worksheet, with source basenames, loaded import settings, calculation snapshot, optional author/course label, local export timestamp with UTC offset, and result totals. No full source paths. Existing sheets preserved except a conflicting course tab is renamed and its Summary link updated. Metadata is written before atomic replacement; failure leaves the existing destination intact. Two additional tests bring the suite to 19. Run unittest discovery before building. Tests not executed in assistant environment.
