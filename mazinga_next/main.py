@@ -7,15 +7,21 @@ from mazinga_next.dataset import DatasetController
 from mazinga_next.planning import PlanningController
 from mazinga_next.network import NetworkController
 
+from mazinga_next.system import SystemController
+
 def main():
     app = QGuiApplication(sys.argv)
+    system = SystemController()
     dataset = DatasetController()
     planning = PlanningController(dataset)
     network = NetworkController(dataset)
+    planning.exported.connect(lambda path: system.record(path, 'Class Planning'))
+    network.exported.connect(lambda path: system.record(path, 'Network Analysis'))
     app.aboutToQuit.connect(network.shutdown)
     app.aboutToQuit.connect(planning.shutdown)
     app.aboutToQuit.connect(dataset.shutdown)
     qml = QQmlApplicationEngine()
+    qml.rootContext().setContextProperty("system", system)
     qml.rootContext().setContextProperty("dataset", dataset)
     qml.rootContext().setContextProperty("planning", planning)
     qml.rootContext().setContextProperty("network", network)
