@@ -27,3 +27,6 @@ Real Excel import via unchanged MazingaEngine, QThread worker, atomic dataset re
 
 ## Backlog
 UI-001: backdrop blur fidelity — translucent overlay rather than actual background blur. User reported in alpha.2 Windows test. Target: visual refinement before beta.
+
+## Alpha.4 — Class Planning
+Real active dataset, searchable multi-selection, optional geography/language filters (empty = all), per-course estimates, unique staff vs assignments, breakdown, asynchronous calculation/export, original workbook writer and optional author. Changing filters or replacing the dataset invalidates results. Export includes participant sheets, not a second workbook. Smoke now checks QML startup only. Figma Starter rate limit prevented fresh visual inspection; existing approved layout used. Runtime and real workbook parity pending Windows validation. Run python -m unittest mazinga_next.test_planning and python -m mazinga_next.main --smoke. Check multi-course, overlapping area/region, no demand, invalidation, export and opening file. UI-001 remains open.
