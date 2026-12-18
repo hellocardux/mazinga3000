@@ -1,7 +1,7 @@
 import sys
 from pathlib import Path
 from PySide6.QtCore import QUrl
-from PySide6.QtGui import QGuiApplication
+from PySide6.QtGui import QGuiApplication, QIcon
 from PySide6.QtQml import QQmlApplicationEngine
 from mazinga_next.dataset import DatasetController
 from mazinga_next.planning import PlanningController
@@ -11,6 +11,10 @@ from mazinga_next.system import SystemController
 
 def main():
     app = QGuiApplication(sys.argv)
+    app.setApplicationName('Mazinga 3000 Next')
+    app.setApplicationVersion('3.0.0-beta.1')
+    icon = Path(__file__).parent / 'build_assets' / 'mazinga_next.ico'
+    if icon.is_file(): app.setWindowIcon(QIcon(str(icon)))
     system = SystemController()
     dataset = DatasetController()
     planning = PlanningController(dataset)
