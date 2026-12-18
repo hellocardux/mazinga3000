@@ -2,3 +2,5 @@ PySide6>=6.8,<7
 pandas
 numpy
 openpyxl
+xlrd>=2.0
+pyxlsb>=1.0.10
