@@ -8,14 +8,14 @@ ApplicationWindow {
     height: 900
     minimumWidth: 1100
     minimumHeight: 700
-    title: "Mazinga 3000 Next | 3.0.0-alpha.5"
+    title: "Mazinga 3000 Next | 3.0.0-alpha.6"
     property int page: 0
     property int step: 0
     property string previewState: ""
     property var sections: ["Overview","Class Planning","Network Analysis","Data Hub","Report Center","Preferences","Help & About"]
     property var titles: ["Training Overview","Class Planning","Network Analysis","Data Hub","Report Center","Preferences","Help & About"]
     property var subtitles: ["Understand your network. Plan your next move.","Turn training demand into actionable class plans.","Understand your network and its training population.","Manage your data sources and dataset integrity.","Access and manage your generated reports.","Manage application preferences.","Guides, release history and application information."]
-    function navigate(index) { previewState = ""; page = index; step = 0; fade.restart() }
+    function navigate(index) { if (index === 4) system.refresh(); previewState = ""; page = index; step = 0; fade.restart() }
     background: Rectangle {
         gradient: Gradient {
             GradientStop { position: 0; color: "#F1F4F8" }
@@ -87,7 +87,7 @@ ApplicationWindow {
                     Column {
                         anchors.fill: parent; anchors.margins: 16; spacing: 4
                         Text { text: "ACADEMY / NEXT"; color: Theme.ink; font.pixelSize: 11; font.bold: true }
-                        Text { text: "3.0.0-alpha.5"; color: Theme.muted; font.pixelSize: 12 }
+                        Text { text: "3.0.0-alpha.6"; color: Theme.muted; font.pixelSize: 12 }
                     }
                 }
             }
@@ -108,38 +108,9 @@ ApplicationWindow {
                     ClassPlanningPage { visible: window.page === 1 && !window.previewState; Layout.fillWidth: true; onNavigate: index => window.navigate(index) }
                     NetworkPage { visible: window.page === 2 && !window.previewState; Layout.fillWidth: true; onNavigate: index => window.navigate(index) }
                     DataHubPage { visible: window.page === 3 && !window.previewState; Layout.fillWidth: true }
-                    StatePanel {
-                        visible: window.page > 3 && !window.previewState
-                        Layout.fillWidth: true
-                        stateName: "empty"
-                        heading: window.page === 3 ? "Load a dataset to get started." : window.page === 4 ? "No generated reports yet." : "Section ready for implementation"
-                        description: "Application shell only. Operational functionality will be added in the next development phases."
-                        actionText: "Return to Overview"
-                        onAction: window.navigate(0)
-                    }
-                    StatePanel {
-                        visible: window.previewState !== ""
-                        Layout.fillWidth: true
-                        stateName: window.previewState
-                        heading: window.previewState === "loading" ? "Preparing your training dataset…" : window.previewState === "error" ? "Dataset could not be loaded." : window.previewState === "success" ? "Report generated successfully." : "No training demand matches your selected filters."
-                        description: "Simulated application state for UI validation. No real operation is running."
-                        actionText: "Dismiss preview"
-                        onAction: window.previewState = ""
-                    }
-                    FloatingCard {
-                        visible: window.page === 5 && !window.previewState
-                        Layout.fillWidth: true; Layout.preferredHeight: 150
-                        ColumnLayout {
-                            anchors.fill: parent; anchors.margins: 20
-                            Text { text: "Developer preview · Application states"; color: Theme.ink; font.bold: true }
-                            RowLayout {
-                                Repeater {
-                                    model: ["loading","error","success","empty"]
-                                    FloatingButton { required property string modelData; text: modelData; implicitWidth: 120; secondary: true; onClicked: window.previewState = modelData }
-                                }
-                            }
-                        }
-                    }
+                    ReportCenterPage { visible: window.page === 4; Layout.fillWidth: true }
+                    PreferencesPage { visible: window.page === 5; Layout.fillWidth: true }
+                    HelpPage { visible: window.page === 6; Layout.fillWidth: true }
                 }
             }
         }
