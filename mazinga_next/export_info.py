@@ -44,7 +44,7 @@ def append_info(path, kind, metadata, results, optional_label, optional_value):
             if isinstance(value,str):
                 ws.row_dimensions[ws.max_row].height=min(409,15*sum(max(1,math.ceil(len(line)/75)) for line in value.split("\n")))
         section("EXPORT INFORMATION")
-        for k,v in [("Application","Mazinga 3000 Next"),("Version","3.0.0-beta.1"),("Report type",kind),("Export date",now.date().isoformat()),("Export time",now.strftime("%H:%M:%S %z")),(optional_label,optional_value or "Not specified")]: entry(k,v)
+        for k,v in [("Application","Mazinga 3000 Next"),("Version","3.0.0"),("Report type",kind),("Export date",now.date().isoformat()),("Export time",now.strftime("%H:%M:%S %z")),(optional_label,optional_value or "Not specified")]: entry(k,v)
         section("SOURCE FILES")
         source=metadata["source"]
         for label,key in [("Training Gap Report","report"),("Reference Mapping","mapping"),("Source worksheet","sheet"),("Header row","header"),("First course column","first"),("Last course column","last"),("Dataset loaded at","loaded")]:
