@@ -17,7 +17,7 @@ ColumnLayout {
         fileMode: FileDialog.SaveFile
         nameFilters: ["Excel workbook (*.xlsx)"]
         defaultSuffix: "xlsx"
-        onAccepted: planning.export(selectedFile)
+        onAccepted: planning.export(selectedFile, author.text)
     }
     StatePanel {
         visible: !dataset.ready
